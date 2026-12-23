@@ -19,6 +19,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAgendamentosRouteImport } from './routes/admin.agendamentos'
 import { Route as AdminBloqueiosRouteImport } from './routes/admin.bloqueios'
 import { Route as AdminDisponibilidadeRouteImport } from './routes/admin.disponibilidade'
+import { Route as AdminServicosRouteImport } from './routes/admin.servicos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const AdminDisponibilidadeRoute = AdminDisponibilidadeRouteImport.update({
   path: '/disponibilidade',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminServicosRoute = AdminServicosRouteImport.update({
+  id: '/servicos',
+  path: '/servicos',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/admin/agendamentos': typeof AdminAgendamentosRoute
   '/admin/bloqueios': typeof AdminBloqueiosRoute
   '/admin/disponibilidade': typeof AdminDisponibilidadeRoute
+  '/admin/servicos': typeof AdminServicosRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/admin/agendamentos': typeof AdminAgendamentosRoute
   '/admin/bloqueios': typeof AdminBloqueiosRoute
   '/admin/disponibilidade': typeof AdminDisponibilidadeRoute
+  '/admin/servicos': typeof AdminServicosRoute
   '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/admin/agendamentos': typeof AdminAgendamentosRoute
   '/admin/bloqueios': typeof AdminBloqueiosRoute
   '/admin/disponibilidade': typeof AdminDisponibilidadeRoute
+  '/admin/servicos': typeof AdminServicosRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/admin/agendamentos'
     | '/admin/bloqueios'
     | '/admin/disponibilidade'
+    | '/admin/servicos'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/admin/agendamentos'
     | '/admin/bloqueios'
     | '/admin/disponibilidade'
+    | '/admin/servicos'
     | '/admin'
   id:
     | '__root__'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/admin/agendamentos'
     | '/admin/bloqueios'
     | '/admin/disponibilidade'
+    | '/admin/servicos'
     | '/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -226,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDisponibilidadeRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/servicos': {
+      id: '/admin/servicos'
+      path: '/servicos'
+      fullPath: '/admin/servicos'
+      preLoaderRoute: typeof AdminServicosRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
@@ -233,6 +252,7 @@ interface AdminRouteChildren {
   AdminAgendamentosRoute: typeof AdminAgendamentosRoute
   AdminBloqueiosRoute: typeof AdminBloqueiosRoute
   AdminDisponibilidadeRoute: typeof AdminDisponibilidadeRoute
+  AdminServicosRoute: typeof AdminServicosRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -240,6 +260,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAgendamentosRoute: AdminAgendamentosRoute,
   AdminBloqueiosRoute: AdminBloqueiosRoute,
   AdminDisponibilidadeRoute: AdminDisponibilidadeRoute,
+  AdminServicosRoute: AdminServicosRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

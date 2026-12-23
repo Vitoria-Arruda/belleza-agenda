@@ -7,7 +7,7 @@ import { ConfirmDialog, StatusBadge } from "./confirm-dialog";
 import { useBooking } from "@/lib/booking/store";
 
 export function BookingList({ items, showClient }: { items: Booking[]; showClient?: boolean }) {
-  const { cancelBooking } = useBooking();
+  const { cancelBooking, services } = useBooking();
   const [open, setOpen] = useState<string | null>(null);
   const [toCancel, setToCancel] = useState<string | null>(null);
   const sorted = [...items].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -16,7 +16,7 @@ export function BookingList({ items, showClient }: { items: Booking[]; showClien
     <>
       <ul className="space-y-3">
         {sorted.map((b) => {
-          const s = getService(b.serviceId);
+          const s = getService(services, b.serviceId);
           const expanded = open === b.id;
           return (
             <li key={b.id} className={`card p-4 sm:p-5 ${b.status === "cancelado" ? "opacity-70" : ""}`}>
@@ -31,7 +31,7 @@ export function BookingList({ items, showClient }: { items: Booking[]; showClien
               {expanded && (
                 <dl className="mt-4 grid gap-1 rounded-lg bg-muted p-3 text-sm sm:grid-cols-2">
                   <div><dt className="inline text-muted-foreground">Duração: </dt><dd className="inline">{fmtDuration(b.duration)}</dd></div>
-                  <div><dt className="inline text-muted-foreground">Valor: </dt><dd className="inline">{s && brl(s.price)}</dd></div>
+                  <div><dt className="inline text-muted-foreground">Valor: </dt><dd className="inline">{brl(b.price)}</dd></div>
                   <div className="sm:col-span-2"><dt className="inline text-muted-foreground">Cliente: </dt><dd className="inline">{b.clientName}</dd></div>
                   {b.notes && <div className="sm:col-span-2"><dt className="inline text-muted-foreground">Observações: </dt><dd className="inline">{b.notes}</dd></div>}
                 </dl>

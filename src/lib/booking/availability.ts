@@ -11,6 +11,7 @@ export type Booking = {
   date: string;
   time: string;
   duration: number;
+  price: number;
   notes?: string | undefined;
   clientName: string;
   status: "confirmado" | "cancelado";

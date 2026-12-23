@@ -15,7 +15,7 @@ export const Route = createFileRoute("/admin/")({
   component: Overview });
 
 function Overview() {
-  const { bookings, blocks, weekly } = useBooking();
+  const { bookings, blocks, services, weekly } = useBooking();
   const today = dateKey(new Date());
   const upcoming = bookings.filter((b) => b.status === "confirmado" && b.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const stats = [
@@ -39,7 +39,7 @@ function Overview() {
             <ul className="mt-3 divide-y">
               {upcoming.slice(0, 5).map((b) => (
                 <li key={b.id} className="flex justify-between gap-3 py-3 text-sm">
-                  <span><span className="font-medium">{getService(b.serviceId)?.name}</span><br /><span className="text-muted-foreground">{b.clientName}</span></span>
+                  <span><span className="font-medium">{getService(services, b.serviceId)?.name}</span><br /><span className="text-muted-foreground">{b.clientName}</span></span>
                   <span className="text-right capitalize text-muted-foreground">{fmtDate(b.date, { weekday: "short", day: "numeric", month: "short" })}<br />{fmtTime(b.time)}</span>
                 </li>
               ))}

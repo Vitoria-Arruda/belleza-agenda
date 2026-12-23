@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { PageShell, Steps } from "@/components/site-header";
 import { MonthCalendar } from "@/components/month-calendar";
 import { useBooking } from "@/lib/booking/store";
-import { SERVICES, brl, fmtDate, fmtDuration, getService } from "@/lib/booking/data";
+import { brl, fmtDate, fmtDuration } from "@/lib/booking/data";
 import { fmtTime, getSlots, hasFreeSlot } from "@/lib/booking/availability";
 
 export const Route = createFileRoute("/agendar")({
@@ -24,9 +24,10 @@ export const Route = createFileRoute("/agendar")({
 const STATE_LABEL = { ocupado: "Ocupado", bloqueado: "Bloqueado", passado: "Encerrado", livre: "" };
 
 function Agendar() {
-  const { client, draft, setDraft, weekly, blocks, bookings } = useBooking();
+  const { client, draft, setDraft, services, weekly, blocks, bookings } = useBooking();
   const nav = useNavigate();
-  const service = draft.serviceId ? getService(draft.serviceId) : undefined;
+  const activeServices = services.filter((item) => item.active);
+  const service = activeServices.find((item) => item.id === draft.serviceId);
   const duration = service?.duration ?? 30;
   const slots = draft.date ? getSlots(draft.date, duration, weekly, blocks, bookings) : [];
 
@@ -57,7 +58,7 @@ function Agendar() {
       <section className="mt-8" aria-labelledby="s1">
         <h2 id="s1" className="text-2xl">1. Serviço</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup">
-          {SERVICES.map((s) => {
+          {activeServices.map((s) => {
             const sel = s.id === draft.serviceId;
             return (
               <Button variant="plain" size="auto"

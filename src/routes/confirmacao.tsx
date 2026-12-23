@@ -22,10 +22,11 @@ export const Route = createFileRoute("/confirmacao")({
 });
 
 function Confirmacao() {
-  const { client, draft, setDraft, addBooking, weekly, blocks, bookings } = useBooking();
+  const { client, draft, setDraft, services, addBooking, weekly, blocks, bookings } = useBooking();
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
-  const service = draft.serviceId ? getService(draft.serviceId) : undefined;
+  const storedService = draft.serviceId ? getService(services, draft.serviceId) : undefined;
+  const service = storedService?.active ? storedService : undefined;
 
   if (done) {
     return (

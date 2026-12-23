@@ -1,5 +1,5 @@
-# Prototype completion
-- [ ] Review existing eight screens and address missing requirements.
-- [ ] Refine presentation while preserving the beauty and wellness identity.
-- [ ] Verify booking, cancellation and administrative synchronization on desktop and mobile.
-- [ ] Keep all data temporary and avoid external integrations.
+# Serviços e preços
+- [x] Tornar o catálogo de serviços editável no estado compartilhado.
+- [x] Criar a seção administrativa com cadastro, edição, status e confirmação para desativar.
+- [x] Ocultar serviços inativos de novos agendamentos e preservar preço e duração dos agendamentos existentes.
+- [x] Verificar as regras com testes e o fluxo no navegador.

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site-header";
-import { SERVICES, brl, fmtDuration } from "@/lib/booking/data";
+import { brl, fmtDuration } from "@/lib/booking/data";
+import { useBooking } from "@/lib/booking/store";
 import hero from "@/assets/atelier.jpg";
 import { ArrowRight, CalendarDays, Clock3, Flower2, Sparkles, Heart, Eye, Paintbrush, Hand } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { services } = useBooking();
+  const activeServices = services.filter((service) => service.active);
   const icons = [Eye, Sparkles, Flower2, Hand, Paintbrush, Heart];
   return (
     <PageShell>
@@ -47,7 +50,7 @@ function Index() {
           <span className="text-xs text-muted-foreground">Valores e serviços demonstrativos</span>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s, i) => {
+          {activeServices.map((s, i) => {
             const Icon = icons[i] ?? Flower2;
             return <article key={s.id} className="card flex flex-col p-5 transition hover:border-primary/40">
               <span className={`mb-4 grid size-10 place-items-center rounded-lg ${i % 3 === 0 ? "bg-blush text-secondary-foreground" : i % 3 === 1 ? "bg-lavender text-accent-foreground" : "bg-sage text-sage-foreground"}`}><Icon className="size-5" strokeWidth={1.5} /></span>

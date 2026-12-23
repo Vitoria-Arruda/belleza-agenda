@@ -38,7 +38,7 @@ describe("disponibilidade", () => {
     expect(free(getSlots("2029-12-31", 30, weekly, [], [], now))).toEqual([]);
   });
   it("horário ocupado fica indisponível", () => {
-    const s = getSlots(MON, 30, weekly, [], [{ id: "x", serviceId: "a", date: MON, time: "09:00", duration: 60, clientName: "A", status: "confirmado" }], now);
+    const s = getSlots(MON, 30, weekly, [], [{ id: "x", serviceId: "a", date: MON, time: "09:00", duration: 60, price: 100, clientName: "A", status: "confirmado" }], now);
     expect(free(s)).not.toContain("09:30");
     expect(free(s)).toContain("10:00");
   });
@@ -60,11 +60,11 @@ describe("disponibilidade", () => {
     expect(validateBlock({ id: "x", kind: "range", date: "2030-01-08", endDate: MON })).not.toBeNull();
   });
   it("cancelamento libera o horário ocupado", () => {
-    const booking = { id: "x", serviceId: "a", date: MON, time: "09:00", duration: 60, clientName: "A", status: "cancelado" as const };
+    const booking = { id: "x", serviceId: "a", date: MON, time: "09:00", duration: 60, price: 100, clientName: "A", status: "cancelado" as const };
     expect(free(getSlots(MON, 30, weekly, [], [booking], now))).toContain("09:00");
   });
   it("remover bloqueio restaura expediente sem liberar horários ocupados", () => {
-    const booking = { id: "x", serviceId: "a", date: MON, time: "14:00", duration: 60, clientName: "A", status: "confirmado" as const };
+    const booking = { id: "x", serviceId: "a", date: MON, time: "14:00", duration: 60, price: 100, clientName: "A", status: "confirmado" as const };
     expect(free(getSlots(MON, 30, weekly, [], [booking], now))).toContain("15:00");
     expect(free(getSlots(MON, 30, weekly, [], [booking], now))).not.toContain("14:00");
   });
